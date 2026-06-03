@@ -1,26 +1,307 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #FAF8F4;
+  --color-secondary: #FFFFFF;
+  --color-forest: #1A5240;
+  --color-forest-light: #2A7A5E;
+  --color-forest-dark: #0D2B1D;
+  --color-gold: #C9A35A;
+  --color-gold-light: #E0C07A;
+  --color-gold-dark: #A07E38;
+  --color-foreground: #0F0F0F;
+  --color-muted: #6B7280;
+  --color-border: rgba(26, 82, 64, 0.15);
+
+  /* next/font injects these CSS variables via the html class */
+  --font-playfair: var(--font-playfair, "Playfair Display", Georgia, serif);
+  --font-inter: var(--font-inter, "Inter", system-ui, sans-serif);
+  --font-sans: var(--font-inter, "Inter", system-ui, sans-serif);
+
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-gold: pulse-gold 2s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 8s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 163, 90, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(201, 163, 90, 0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealText {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+:root {
+  --background: #FAF8F4;
+  --foreground: #0F0F0F;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FAF8F4;
+  color: #0F0F0F;
+  font-family: var(--font-inter, "Inter", system-ui, sans-serif);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EDE8DF;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A5240;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A35A;
+}
+
+/* Forest green gradient text */
+.text-accent-gradient {
+  background: linear-gradient(135deg, #1A5240 0%, #2A7A5E 50%, #1A5240 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gold shimmer text */
+.text-gold-shimmer {
+  background: linear-gradient(90deg, #C9A35A 0%, #F5E6B8 40%, #C9A35A 60%, #A07E38 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Luxury section divider */
+.accent-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A35A, transparent);
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 163, 90, 0.2);
+}
+
+.glass-forest {
+  background: rgba(26, 82, 64, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(26, 82, 64, 0.12);
+}
+
+/* Masonry grid */
+.masonry-grid {
+  columns: 2;
+  column-gap: 1rem;
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .masonry-grid {
+    columns: 1;
+  }
+}
+
+/* Selection color */
+::selection {
+  background: rgba(201, 163, 90, 0.25);
+  color: #0F0F0F;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid #1A5240;
+  outline-offset: 2px;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Border utilities */
+.border-forest-subtle {
+  border-color: rgba(26, 82, 64, 0.2);
+}
+.border-gold-subtle {
+  border-color: rgba(201, 163, 90, 0.3);
+}
+
+/* Glow utilities */
+.glow-forest {
+  box-shadow: 0 0 20px rgba(26, 82, 64, 0.2);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(201, 163, 90, 0.35);
+}
+
+/* Luxury card - light */
+.card-luxury {
+  background: #FFFFFF;
+  border: 1px solid rgba(26, 82, 64, 0.1);
+  border-radius: 1rem;
+  transition: border-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-luxury:hover {
+  border-color: rgba(201, 163, 90, 0.4);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(201, 163, 90, 0.12);
+  transform: translateY(-3px);
+}
+
+/* Luxury card - dark */
+.card-luxury-dark {
+  background: #0D2B1D;
+  border: 1px solid rgba(201, 163, 90, 0.12);
+  border-radius: 1rem;
+  transition: border-color 400ms ease, box-shadow 400ms ease, transform 400ms ease;
+}
+
+.card-luxury-dark:hover {
+  border-color: rgba(201, 163, 90, 0.35);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 163, 90, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Typography helpers */
+.heading-luxury {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.label-accent {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #1A5240;
+}
+
+.label-gold {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #C9A35A;
+}
+
+/* Image overlay */
+.overlay-dark {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 60%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+}
+
+/* Forest section background */
+.bg-forest-deep {
+  background: linear-gradient(135deg, #0D2B1D 0%, #1A5240 100%);
+}
+
+/* Warm section alternating */
+.bg-cream {
+  background-color: #FAF8F4;
+}
+
+/* Button primary - forest green */
+.btn-primary {
+  background: linear-gradient(135deg, #1A5240 0%, #2A7A5E 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(26, 82, 64, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2A7A5E 0%, #1A5240 100%);
+  box-shadow: 0 8px 24px rgba(26, 82, 64, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Button outline */
+.btn-outline-forest {
+  border: 1.5px solid #1A5240;
+  color: #1A5240;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-forest:hover {
+  background: #1A5240;
+  color: #FFFFFF;
+}
+
+/* Gold accent bar */
+.gold-bar {
+  height: 3px;
+  width: 48px;
+  background: linear-gradient(90deg, #C9A35A, #E0C07A);
+  border-radius: 2px;
 }
